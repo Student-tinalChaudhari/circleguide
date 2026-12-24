@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-tutor-coral: #D9382E;
+  --color-tutor-coral-dark: #B52A21;
+  --color-canvas: #FAFAFA;
+  --color-ink: #18181B;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Hand-drawn marker circle draw animation */
+@keyframes tutor-draw {
+  0% {
+    stroke-dashoffset: 620;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes tutor-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.96;
+  }
+  50% {
+    transform: scale(1.035);
+    opacity: 1;
+  }
+}
+
+@keyframes tutor-arrow-nudge {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(4px, 4px);
+  }
+}
+
+@keyframes tutor-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-tutor-draw {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: tutor-draw 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-tutor-breathe {
+  animation: tutor-breathe 2.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-tutor-arrow {
+  animation: tutor-arrow-nudge 1.4s ease-in-out infinite;
+}
+
+.animate-tutor-card {
+  animation: tutor-fade-up 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tutor-draw {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    animation: none;
+  }
+  .animate-tutor-breathe,
+  .animate-tutor-arrow,
+  .animate-tutor-card {
+    animation: none;
+  }
+}
+
+/* Crisp custom scrollbars inside simulated studio panels */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 3px;
+}
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+/* Range input refinement for Premiere Lumetri Color sliders */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+}
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #F8FAFC;
+  border: 2px solid #0F172A;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #F8FAFC;
+  border: 2px solid #0F172A;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}

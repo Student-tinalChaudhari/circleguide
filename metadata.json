@@ -1,0 +1,6 @@
+{
+  "name": "CircleGuide — Interactive Visual Tutor",
+  "description": "Learn Figma, Excel, and Premiere by doing. Ask how to do anything and follow the live marker circle drawn right on screen across build, color, and full project demos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
